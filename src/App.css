@@ -1,0 +1,145 @@
+#root {
+  display: flex;
+  font-family: sans-serif;
+  justify-content: center;
+  background-color: #00000020;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+.headerContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+input {
+  display: flex;
+  height: 20px;
+  border-radius: 5px;
+}
+
+
+form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.pokemonData {
+  display: flex;
+  text-transform: capitalize;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  border: 12px solid;
+  border-image: linear-gradient(to right, #d98e04, #f5d76e, #d98e04, #f2b233, #f5d76e) 1;
+  border-radius: 12px;
+}
+
+.spriteContainer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 300px;
+  border: 8px solid;
+  border-image: linear-gradient(to left, #f5d76e, #d98e04, #f2b233, #f5d76e) 1;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+img {
+  display: flex;
+  height: 150px;
+  width: 150px;
+}
+
+ul {
+  padding-left: 0;
+}
+
+ul li {
+  display: flex;
+  list-style-type: none;
+  padding: 0;
+}
+
+.statistics {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  width: 300px;
+}
+
+.abilities {
+  display: flex;
+  width: 300px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  width: 480px;
+  margin-top: 10px;
+  gap: 5px;
+}
+
+.pokemonButton button {
+  display: flex;
+  margin: 0;
+  width: 100%;
+}
+
+.pokemonButton {
+  width: 50%;
+
+}
+
+button {
+  margin-bottom: 15px;
+  background: linear-gradient(to bottom, #3B4CCA, #004A94);
+  border: 3px solid #313F6F;
+  border-radius: 12px;
+  color: #FFCB08;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 12px 28px;
+  text-shadow: 1px 1px 2px #000;
+  box-shadow: 0 6px #313F6F;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+}
+
+button:active {
+  box-shadow: 0 3px #313F6F;
+  transform: translateY(3px);
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  background-image: url('./assets/background.webp');
+  background-size: cover;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.abilityButton {
+  display: flex;
+  width: 300px;
+  justify-content: center;
+}
+
+.abilityList {
+  display: flex;
+  flex-direction: column;
+}
