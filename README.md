@@ -1,16 +1,36 @@
-# React + Vite
+# Pokédex – React-sovellus
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interaktiivinen Pokédex-verkkosovellus, joka hakee ja esittää Pokémon-tietoja reaaliaikaisesti [PokéAPI](https://pokeapi.co/)-rajapinnasta. Projekti on toteutettu osana ohjelmistokehittäjäopintoja ja viety omaan itsenäiseen portfolio-repositorioonsa.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [Avaa sovellus Vercelissä](https://[OMA-VERCEL-OSOITE].vercel.app)  
+📁 **Portfolio:** [Cott-AI / ohjelmointi-portfolio](https://github.com/Cott-AI/ohjelmointi-portfolio)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Ominaisuudet
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Pokémon-listaus ja selaus:** Hakee Pokémonien perustiedot, kuvat ja tyypit rajapinnasta.
+* **Haku ja suodatus:** Mahdollistaa Pokémonien etsimisen nimen tai numeron perusteella.
+* **Yksityiskohtainen näkymä:** Näyttää valitun Pokémonin tarkemmat tilastot (HP, Attack, Defense jne.), pituuden, painon ja kyvyt.
+* **Responsiivinen käyttöliittymä:** Toimii sujuvasti sekä tietokoneella että mobiililaitteilla.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Käytetyt teknologiat
+
+* **Frontend:** React, JavaScript (ES6+), HTML5, CSS3
+* **Kehitysympäristö & paketoija:** Vite
+* **Rajapinta:** [PokéAPI (REST API)](https://pokeapi.co/)
+* **Julkaisu:** Vercel
+
+---
+
+## Projektin rakenne
+
+```text
+pokedex/
+├── public/          # Staattiset tiedostot
+├── src/             # React-komponentit, tyylit ja logiikka
+├── index.html       # Sovelluksen juurisivu
+├── package.json     # Riippuvuudet ja skriptit
+└── vite.config.js   # Vite-asetukset
