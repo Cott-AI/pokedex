@@ -255,20 +255,20 @@ ul {
   justify-content: center;
 }
 
-/* Modernisoidut Pokémon-painikkeet */
+/* Kompaktimmat Pokémon-painikkeet */
 button {
   margin: 0;
   background: linear-gradient(180deg, #3b5ba7 0%, #243b7a 100%);
-  border: 2px solid #1d2d5c;
-  border-radius: 10px;
+  border: 1.5px solid #1d2d5c;
+  border-radius: 8px;
   color: #ffcb08;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 10px 16px;
-  letter-spacing: 0.03em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-  box-shadow: 0 3px 0 #18254d;
+  padding: 6px 12px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 2px 0 #18254d;
   cursor: pointer;
   text-transform: capitalize;
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
@@ -280,33 +280,36 @@ button:hover {
 
 button:active {
   box-shadow: 0 1px 0 #18254d;
-  transform: translateY(2px);
+  transform: translateY(1px);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 203, 8, 0.55);
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 form button {
-  height: 42px;
-  padding: 0 18px;
+  height: 36px;
+  padding: 0 14px;
   white-space: nowrap;
 }
 
 .abilityButton button {
   width: 100%;
-  font-size: 0.88rem;
-  padding: 8px 12px;
-}
-
-/* Avautuvan kyvyn seliteteksti kortin sisällä */
-.abilities p,
-.abilityDetails {
-  margin: 8px 0 4px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #fffbeb;
-  border-left: 3px solid #d97706;
-  font-size: 0.84rem;
-  line-height: 1.45;
-  text-transform: none;
-  color: #334155;
+  font-size: 0.78rem;
+  padding: 6px 10px;
 }
 
 /* Alatunnisteen Edellinen / Seuraava -navigaatio */
@@ -314,8 +317,8 @@ footer {
   display: flex;
   justify-content: space-between;
   width: 100%;
-  margin-top: 14px;
-  gap: 10px;
+  margin-top: 10px;
+  gap: 8px;
 }
 
 .pokemonButton {
@@ -327,22 +330,23 @@ footer {
   justify-content: center;
   align-items: center;
   width: 100%;
-  min-height: 44px;
-  font-size: 0.88rem;
-  padding: 10px 12px;
+  min-height: 34px;
+  font-size: 0.78rem;
+  padding: 6px 10px;
 }
 
+/* Mobiiliviilaukset pienille näytöille */
 @media (max-width: 480px) {
   body {
     background-attachment: scroll;
   }
 
   #root {
-    padding: 12px 10px 28px;
+    padding: 12px 10px 24px;
   }
 
   .headerContainer h1 {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
   }
 
   .pokemonData {
@@ -352,7 +356,7 @@ footer {
   }
 
   .pokemonData h2 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 
   .spriteContainer {
@@ -361,7 +365,7 @@ footer {
   }
 
   img {
-    max-width: 125px;
+    max-width: 120px;
   }
 
   .statistics ul {
@@ -369,8 +373,11 @@ footer {
     gap: 5px;
   }
 
+  button,
+  .abilityButton button,
   .pokemonButton button {
-    font-size: 0.8rem;
-    padding: 9px 8px;
+    font-size: 0.74rem;
+    padding: 5px 8px;
+    min-height: 30px;
   }
 }
