@@ -92,7 +92,7 @@ const Body = ({ pokemon, activeAbility, fetchAbilityDetails }) => {
           ))}
         </ul>
       </div>
-      <div>
+      <div className="cryButton">
         <button onClick={toggle}>{playing ? 'Stop cry' : 'Play cry'}</button>
       </div>
     </div>

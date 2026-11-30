@@ -338,6 +338,11 @@ footer {
   padding: 6px 10px;
 }
 
+.cryButton {
+  width: 50%;
+  padding-top: 1rem;
+}
+
 @media (max-width: 480px) {
   body {
     background-attachment: scroll;
