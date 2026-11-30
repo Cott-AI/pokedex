@@ -41,7 +41,6 @@ body {
   max-width: 440px;
 }
 
-/* Yläpalkki ja hakulomake */
 .headerContainer {
   display: flex;
   flex-direction: column;
@@ -101,27 +100,19 @@ input:focus {
   box-shadow: 0 0 0 3px rgba(255, 203, 8, 0.22);
 }
 
-/* Klassinen Pokémon-kortti modernilla viimeistelyllä */
 .pokemonData {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 20px 20px 22px;
+  padding: 18px 18px 20px;
   text-transform: capitalize;
-  border-radius: 22px;
-  border: 11px solid transparent;
-  background-image:
-    /* Kortin sisäpinta: lämmin, hienovarainen keräilykortin sävy */
-    radial-gradient(circle at 20% 10%, #ffffff 0%, #fef9e7 48%, #f4e8c1 100%),
-    /* Ulompi kultainen pelikortin reunus */
-    linear-gradient(135deg, #b87a07 0%, #f8df79 25%, #d69312 50%, #fbe793 75%, #a86c05 100%);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border-radius: 20px;
+  border: 10px solid #facc15;
+  background-color: #fef9e7;
   box-shadow:
-    0 20px 45px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: transform 0.25s ease;
+    0 18px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px #ca8a04;
 }
 
 .pokemonData h2 {
@@ -138,7 +129,6 @@ input:focus {
   align-items: center;
 }
 
-/* Vanha kunnon kultakehyksinen kuvaikkuna holo-taustalla */
 .spriteContainer {
   display: flex;
   flex-direction: row;
@@ -151,9 +141,7 @@ input:focus {
   border-radius: 12px;
   border: 6px solid transparent;
   background-image:
-    /* Kuvaikkunan holo-hohtoinen tausta */
     linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #e0e7ff 100%),
-    /* Kuvaikkunan sisempi kultakehys */
     linear-gradient(145deg, #f7dc6f 0%, #b9770e 45%, #f9e79f 80%, #9c640c 100%);
   background-origin: border-box;
   background-clip: padding-box, border-box;
@@ -177,7 +165,6 @@ img {
   transform: scale(1.05);
 }
 
-/* Tilastot (HP, Attack, Defense jne.) kortin sisällä */
 .statistics {
   display: flex;
   flex-direction: column;
@@ -224,7 +211,6 @@ ul {
   color: #1e293b;
 }
 
-/* Kyvyt (Abilities) ja avautuva kykykuvaus */
 .abilities {
   display: flex;
   flex-direction: column;
@@ -255,7 +241,6 @@ ul {
   justify-content: center;
 }
 
-/* Kompaktimmat Pokémon-painikkeet */
 button {
   margin: 0;
   background: linear-gradient(180deg, #3b5ba7 0%, #243b7a 100%);
@@ -312,7 +297,6 @@ form button {
   padding: 6px 10px;
 }
 
-/* Alatunnisteen Edellinen / Seuraava -navigaatio */
 footer {
   display: flex;
   justify-content: space-between;
@@ -335,7 +319,6 @@ footer {
   padding: 6px 10px;
 }
 
-/* Mobiiliviilaukset pienille näytöille */
 @media (max-width: 480px) {
   body {
     background-attachment: scroll;
