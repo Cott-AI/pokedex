@@ -1,145 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(circle at top, rgba(15, 23, 42, 0.55), rgba(9, 13, 22, 0.85)),
+    url('./assets/background.webp');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1e293b;
+}
+
 #root {
   display: flex;
-  font-family: sans-serif;
   justify-content: center;
-  background-color: #00000020;
-  margin: 0;
-  width: 100vw;
-  height: 100vh;
-  min-height: 100%;
-  overflow-y: auto;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px 40px;
 }
 
+.appContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Yläpalkki ja hakulomake */
 .headerContainer {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  width: 100%;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
-input {
-  display: flex;
-  height: 20px;
-  border-radius: 5px;
+.headerContainer h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffcb08;
+  text-shadow:
+    -1.5px -1.5px 0 #2a4494,
+    1.5px -1.5px 0 #2a4494,
+    -1.5px 1.5px 0 #2a4494,
+    1.5px 1.5px 0 #2a4494,
+    0 4px 12px rgba(0, 0, 0, 0.5);
 }
-
 
 form {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
 }
 
+input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 203, 8, 0.55);
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input:focus {
+  border-color: #ffcb08;
+  box-shadow: 0 0 0 3px rgba(255, 203, 8, 0.22);
+}
+
+/* Klassinen Pokémon-kortti modernilla viimeistelyllä */
 .pokemonData {
   display: flex;
-  text-transform: capitalize;
-  justify-content: center;
   flex-direction: column;
   align-items: center;
-  border: 12px solid;
-  border-image: linear-gradient(to right, #d98e04, #f5d76e, #d98e04, #f2b233, #f5d76e) 1;
-  border-radius: 12px;
+  width: 100%;
+  padding: 20px 20px 22px;
+  text-transform: capitalize;
+  border-radius: 22px;
+  border: 11px solid transparent;
+  background-image:
+    /* Kortin sisäpinta: lämmin, hienovarainen keräilykortin sävy */
+    radial-gradient(circle at 20% 10%, #ffffff 0%, #fef9e7 48%, #f4e8c1 100%),
+    /* Ulompi kultainen pelikortin reunus */
+    linear-gradient(135deg, #b87a07 0%, #f8df79 25%, #d69312 50%, #fbe793 75%, #a86c05 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease;
 }
 
+.pokemonData h2 {
+  width: 100%;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e293b;
+  border-bottom: 2px solid rgba(184, 122, 7, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Vanha kunnon kultakehyksinen kuvaikkuna holo-taustalla */
 .spriteContainer {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  width: 300px;
-  border: 8px solid;
-  border-image: linear-gradient(to left, #f5d76e, #d98e04, #f2b233, #f5d76e) 1;
-  border-radius: 8px;
-  background-color: #fafafa;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 10px 6px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 6px solid transparent;
+  background-image:
+    /* Kuvaikkunan holo-hohtoinen tausta */
+    linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #e0e7ff 100%),
+    /* Kuvaikkunan sisempi kultakehys */
+    linear-gradient(145deg, #f7dc6f 0%, #b9770e 45%, #f9e79f 80%, #9c640c 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.14),
+    0 4px 10px rgba(0, 0, 0, 0.14);
 }
 
 img {
-  display: flex;
-  height: 150px;
-  width: 150px;
+  display: block;
+  width: 50%;
+  max-width: 145px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.22));
+  transition: transform 0.25s ease;
 }
 
-ul {
-  padding-left: 0;
+.spriteContainer:hover img {
+  transform: scale(1.05);
 }
 
-ul li {
-  display: flex;
-  list-style-type: none;
-  padding: 0;
-}
-
+/* Tilastot (HP, Attack, Defense jne.) kortin sisällä */
 .statistics {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: left;
-  width: 300px;
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(184, 122, 7, 0.25);
 }
 
-.abilities {
-  display: flex;
-  width: 300px;
+.statistics h3,
+.abilities h3 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #78350f;
 }
 
-footer {
+ul {
+  width: 100%;
+  padding-left: 0;
+  margin: 0;
+}
+
+.statistics ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 12px;
+}
+
+.statistics ul li {
   display: flex;
   justify-content: space-between;
-  width: 480px;
-  margin-top: 10px;
-  gap: 5px;
+  align-items: center;
+  list-style-type: none;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(254, 243, 199, 0.55);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
 }
 
-.pokemonButton button {
+/* Kyvyt (Abilities) ja avautuva kykykuvaus */
+.abilities {
   display: flex;
-  margin: 0;
+  flex-direction: column;
   width: 100%;
-}
-
-.pokemonButton {
-  width: 50%;
-
-}
-
-button {
-  margin-bottom: 15px;
-  background: linear-gradient(to bottom, #3B4CCA, #004A94);
-  border: 3px solid #313F6F;
+  padding: 12px 14px;
   border-radius: 12px;
-  color: #FFCB08;
-  font-size: 20px;
-  font-weight: bold;
-  padding: 12px 28px;
-  text-shadow: 1px 1px 2px #000;
-  box-shadow: 0 6px #313F6F;
-  cursor: pointer;
-  text-transform: uppercase;
-  font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
-}
-
-button:active {
-  box-shadow: 0 3px #313F6F;
-  transform: translateY(3px);
-}
-
-body {
-  width: 100vw;
-  height: 100vh;
-  background-image: url('./assets/background.webp');
-  background-size: cover;
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-}
-
-.abilityButton {
-  display: flex;
-  width: 300px;
-  justify-content: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(184, 122, 7, 0.25);
 }
 
 .abilityList {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  gap: 8px;
+}
+
+.abilityList li {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  list-style-type: none;
+}
+
+.abilityButton {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Modernisoidut Pokémon-painikkeet */
+button {
+  margin: 0;
+  background: linear-gradient(180deg, #3b5ba7 0%, #243b7a 100%);
+  border: 2px solid #1d2d5c;
+  border-radius: 10px;
+  color: #ffcb08;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 3px 0 #18254d;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  box-shadow: 0 1px 0 #18254d;
+  transform: translateY(2px);
+}
+
+form button {
+  height: 42px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+.abilityButton button {
+  width: 100%;
+  font-size: 0.88rem;
+  padding: 8px 12px;
+}
+
+/* Avautuvan kyvyn seliteteksti kortin sisällä */
+.abilities p,
+.abilityDetails {
+  margin: 8px 0 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border-left: 3px solid #d97706;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  text-transform: none;
+  color: #334155;
+}
+
+/* Alatunnisteen Edellinen / Seuraava -navigaatio */
+footer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 14px;
+  gap: 10px;
+}
+
+.pokemonButton {
+  width: 50%;
+}
+
+.pokemonButton button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.88rem;
+  padding: 10px 12px;
+}
+
+@media (max-width: 480px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  #root {
+    padding: 12px 10px 28px;
+  }
+
+  .headerContainer h1 {
+    font-size: 1.45rem;
+  }
+
+  .pokemonData {
+    padding: 14px 12px 16px;
+    border-width: 8px;
+    border-radius: 18px;
+  }
+
+  .pokemonData h2 {
+    font-size: 1.25rem;
+  }
+
+  .spriteContainer {
+    border-width: 5px;
+    padding: 6px 4px;
+  }
+
+  img {
+    max-width: 125px;
+  }
+
+  .statistics ul {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .pokemonButton button {
+    font-size: 0.8rem;
+    padding: 9px 8px;
+  }
 }
