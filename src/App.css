@@ -235,14 +235,16 @@ ul {
   border: 1px solid rgba(184, 122, 7, 0.25);
 }
 
-.abilityList {
+.abilities ul {
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 8px;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
 }
 
-.abilityList li {
+.abilityList {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -251,8 +253,11 @@ ul {
 
 .abilityButton {
   display: flex;
-  width: 100%;
   justify-content: center;
+  align-items: center;
+  width: 100%;
+  font-size: 0.78rem;
+  padding: 6px 10px;
 }
 
 button {
@@ -347,7 +352,6 @@ footer {
   }
 
   .pokemonData {
-    padding: 14px 12px 16px;
     border-width: 8px;
     border-radius: 18px;
   }
